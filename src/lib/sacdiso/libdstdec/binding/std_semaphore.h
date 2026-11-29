@@ -1,9 +1,15 @@
 #pragma once
 
-#if ((defined(__GNUC__) && __GNUC__ < 16) || !defined(__GNUC__)) && __cplusplus >= 202002L
+#ifdef __has_include
+#if __has_include(<version>)
+#include <version>
+#endif
+#endif
+
+#if defined(__cpp_lib_semaphore)
 
 #include <semaphore>
-using semaphore_t = std::binary_semaphore;
+using semaphore_t = std::counting_semaphore<>;
 
 #else
 
